@@ -63,6 +63,16 @@ export default function ContactPage() {
             style={{ color: "var(--accent)" }}
           >
             Instagram
+          </a>{" "}
+          and{" "}
+          <a
+            href={SITE_SOCIAL.linkedin}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="font-semibold hover:underline"
+            style={{ color: "var(--accent)" }}
+          >
+            LinkedIn
           </a>
           . Contact details for an account, privacy request or safety report still belong on this page — social
           messages are not a support channel.

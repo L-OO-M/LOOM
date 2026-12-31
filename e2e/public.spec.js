@@ -389,6 +389,21 @@ test.describe("LOOM SEO surfaces", () => {
     expect(structured).toContain("Learning Opportunity Open Source Mentorship");
     expect(structured).toContain("https://github.com/L-OO-M");
     expect(structured).toContain("https://www.instagram.com/lets_loom._/");
+    expect(structured).toContain("https://www.linkedin.com/company/lets-loom/");
+  });
+
+  test("public footer and contact page expose LinkedIn and the contact email", async ({ page }) => {
+    await open(page, "/about");
+    const linkedin = page.locator('footer a[aria-label="LOOM on LinkedIn"]');
+    await expect(linkedin).toBeVisible();
+    await expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/company/lets-loom/");
+    await expect(linkedin).toHaveAttribute("rel", /noopener/);
+    await open(page, "/contact");
+    await expect(page.getByText("loom.code.community@gmail.com")).toBeVisible();
+    await expect(page.getByRole("link", { name: "LinkedIn", exact: true })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/company/lets-loom/"
+    );
   });
 
   test("the events page points at the chapter's real Instagram for past events", async ({ page }) => {

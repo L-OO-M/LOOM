@@ -43,11 +43,15 @@ describe("structured data helpers", () => {
       "@type": "Organization",
       name: "LOOM",
       alternateName: "Learning Opportunity Open Source Mentorship",
-      sameAs: ["https://github.com/L-OO-M", "https://www.instagram.com/lets_loom._/"]
+      sameAs: [
+        "https://github.com/L-OO-M",
+        "https://www.instagram.com/lets_loom._/",
+        "https://www.linkedin.com/company/lets-loom/"
+      ]
     });
     // sameAs is a claim of ownership. It may only ever list profiles that exist
     // and belong to this project, so the list is pinned rather than free-form.
-    expect(schema.sameAs).toHaveLength(2);
+    expect(schema.sameAs).toHaveLength(3);
   });
 
   it("describes a public profile only from available profile fields", () => {

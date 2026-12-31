@@ -37,10 +37,10 @@ export function organizationSchema() {
     url: siteUrl(),
     logo: absoluteUrl("/logo.png"),
     description: SITE_DESCRIPTION,
-    // The project's public profiles. This is the one claim of ownership the
-    // site can make today: the code organisation and the chapter's Instagram.
-    // Add others only when they really exist.
-    sameAs: [SITE_SOCIAL.github, SITE_SOCIAL.instagram]
+    // The project's public profiles: the code organisation, the chapter's
+    // Instagram, and the LinkedIn company page. Add others only when they
+    // really exist.
+    sameAs: [SITE_SOCIAL.github, SITE_SOCIAL.instagram, SITE_SOCIAL.linkedin]
   };
 }
 

@@ -136,7 +136,7 @@ export default function StoryHome() {
             ink: theme === "dark" ? "#ede9df" : "#29251f",
             warm: theme === "dark" ? sculpturePalette.warmDark : sculpturePalette.warmLight,
         }} columns={[
-            { title: "Explore", links: publicFooterLinks.slice(0, 5).map(([label, href]) => ({ label, href })) },
+            { title: "Explore", links: publicFooterLinks.slice(0, 6).map(([label, href]) => ({ label, href })) },
             ...studentNav.filter(group => group.children).map(group => ({
                 title: group.label,
                 // A visitor used to be offered 18 member links with no warning,
@@ -144,11 +144,12 @@ export default function StoryHome() {
                 note: workspace ? undefined : "members",
                 links: group.children.map(({ label, href }) => ({ label, href }))
             })),
-            { title: "Join", links: [{ label: "Start your journey", href: "/register" }, ...publicFooterLinks.slice(5).map(([label, href]) => ({ label, href }))] },
+            { title: "Join", links: [{ label: "Start your journey", href: "/register" }, ...publicFooterLinks.slice(6).map(([label, href]) => ({ label, href }))] },
             {
                 title: "Follow",
                 links: [
                     { label: "Instagram", href: SITE_SOCIAL.instagram, external: true },
+                    { label: "LinkedIn", href: SITE_SOCIAL.linkedin, external: true },
                     { label: "GitHub", href: SITE_SOCIAL.github, external: true }
                 ]
             },

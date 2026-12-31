@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Instagram } from "lucide-react";
+import { Github, Instagram, Linkedin } from "lucide-react";
 import { publicFooterLinks } from "@/lib/nav";
 import { SITE_SOCIAL, SITE_YEAR } from "@/lib/site";
 
@@ -9,8 +9,9 @@ import { SITE_SOCIAL, SITE_YEAR } from "@/lib/site";
    Social accounts come from SITE_SOCIAL for the same reason: the events page
    and the Organization structured data point at the same profiles. */
 const SOCIAL = [
-  { key: "instagram", label: "LOOM on Instagram", href: SITE_SOCIAL.instagram, Icon: Instagram },
-  { key: "github", label: "LOOM on GitHub", href: SITE_SOCIAL.github, Icon: Github }
+  { key: "instagram", label: "LOOM on Instagram", text: "Instagram", href: SITE_SOCIAL.instagram, Icon: Instagram },
+  { key: "linkedin", label: "LOOM on LinkedIn", text: "LinkedIn", href: SITE_SOCIAL.linkedin, Icon: Linkedin },
+  { key: "github", label: "LOOM on GitHub", text: "GitHub", href: SITE_SOCIAL.github, Icon: Github }
 ];
 
 export function PublicFooter() {
@@ -34,7 +35,7 @@ export function PublicFooter() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-          {SOCIAL.map(({ key, label, href, Icon }) => (
+          {SOCIAL.map(({ key, label, text, href, Icon }) => (
             <a
               key={key}
               href={href}
@@ -45,7 +46,7 @@ export function PublicFooter() {
               style={{ color: "rgba(242,243,241,0.72)" }}
             >
               <Icon size={15} aria-hidden="true" />
-              {key === "instagram" ? "Instagram" : "GitHub"}
+              {text}
             </a>
           ))}
         </div>
