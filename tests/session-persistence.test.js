@@ -49,7 +49,7 @@ describe("Auth0 is the only session source", () => {
 // streamed public page momentarily had two. Breaks the one-h1 SEO contract and
 // the document outline, and made an E2E assertion fail nondeterministically.
 describe("public loading boundaries do not claim the page h1", () => {
-  const publicDirs = ["app/about", "app/domains", "app/events", "app/faq"];
+  const publicDirs = ["app/about", "app/domains", "app/events", "app/faq", "app/open-source"];
 
   it("renders the loading heading below h1", () => {
     for (const dir of publicDirs) {
@@ -62,7 +62,7 @@ describe("public loading boundaries do not claim the page h1", () => {
   });
 
   it("keeps route loading free of retired heroes and duplicate catalogues", () => {
-    for (const dir of ["app/domains", "app/events"]) {
+    for (const dir of ["app/domains", "app/events", "app/open-source"]) {
       const loading = readFileSync(`${dir}/loading.jsx`, "utf8");
       expect(loading).not.toMatch(/PageHero|DomainsContent|EventsCalendar/);
       expect(loading).toContain('aria-busy="true"');

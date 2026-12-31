@@ -1,154 +1,485 @@
-/* Editorial project index. Uses theme tokens only so both themes and all
-   palettes keep their contrast; the hero itself comes from PageHero. */
+/* Public project index. Same scoped palette, grid and type scale as Domains /
+   Events / About so the page belongs to the LOOM public site in both themes.
+   Light is the default; [data-theme="dark"] is the near-black marketing skin. */
 .loom-projects {
-  background: var(--bg);
-  color: var(--text);
+  --radius: 0.625rem;
+  --background: oklch(0.965 0.012 85);
+  --foreground: oklch(0.24 0.015 65);
+  --card: oklch(0.985 0.01 85);
+  --card-foreground: oklch(0.24 0.015 65);
+  --popover: oklch(0.995 0.003 85);
+  --popover-foreground: oklch(0.24 0.015 65);
+  --primary: oklch(0.55 0.16 45);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.925 0.015 85);
+  --secondary-foreground: oklch(0.24 0.015 65);
+  --muted: oklch(0.925 0.015 85);
+  --muted-foreground: oklch(0.46 0.016 65);
+  --accent: oklch(0.55 0.16 45);
+  --accent-foreground: oklch(0.99 0.005 85);
+  --border: oklch(0.25 0.015 65 / 14%);
+  --input: oklch(0.25 0.015 65 / 18%);
+  --ring: oklch(0.55 0.16 45);
+  --site-grid-line: oklch(0.25 0.018 55 / 5%);
+  --bg: var(--background);
+  --bg-elevated: var(--card);
+  --bg-muted: var(--secondary);
+  --text: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --line: var(--border);
+  color-scheme: light;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, var(--site-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--site-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.loom-projects .projects-body {
-  padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 8vw, 112px);
-  border-top: 1px solid var(--line);
+[data-theme="dark"] .loom-projects {
+  --background: oklch(0.15 0.004 80);
+  --foreground: oklch(0.93 0.012 85);
+  --card: oklch(0.19 0.005 80);
+  --card-foreground: oklch(0.93 0.012 85);
+  --popover: oklch(0.19 0.005 80);
+  --popover-foreground: oklch(0.93 0.012 85);
+  --primary: oklch(0.7 0.17 50);
+  --primary-foreground: oklch(0.15 0.004 80);
+  --secondary: oklch(0.24 0.006 80);
+  --secondary-foreground: oklch(0.93 0.012 85);
+  --muted: oklch(0.24 0.006 80);
+  --muted-foreground: oklch(0.65 0.01 85);
+  --accent: oklch(0.7 0.17 50);
+  --accent-foreground: oklch(0.15 0.004 80);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.17 50);
+  --site-grid-line: oklch(0.75 0.01 85 / 5%);
+  color-scheme: dark;
+}
+.loom-projects ::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.loom-projects a {
+  text-decoration: none;
+}
+.loom-projects a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 .loom-projects .projects-wrap {
-  width: min(1120px, calc(100% - 48px));
+  width: min(1152px, calc(100% - 48px));
   margin-inline: auto;
 }
-.loom-projects .projects-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(24px, 5vw, 72px);
-  align-items: end;
-  padding-bottom: clamp(32px, 5vw, 56px);
+@media (min-width: 640px) {
+  .loom-projects .projects-wrap {
+    width: min(1152px, calc(100% - 64px));
+  }
 }
-.loom-projects .projects-intro .kicker {
-  grid-column: 1 / -1;
-  margin-bottom: -8px;
+
+/* Hero --------------------------------------------------------------- */
+.loom-projects .projects-hero {
+  padding: clamp(56px, 8vw, 104px) 0 clamp(40px, 6vw, 68px);
 }
-.loom-projects .projects-heading {
-  font-size: clamp(2.4rem, 5vw, 4.25rem);
-  line-height: 1.02;
+.loom-projects .projects-kicker {
+  margin: 0 0 16px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.loom-projects .projects-title {
+  max-width: 920px;
+  margin: 0;
+  font-size: clamp(2.9rem, 7.4vw, 6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   text-wrap: balance;
+  color: var(--foreground);
+}
+.loom-projects .projects-title-accent {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--primary);
 }
 .loom-projects .projects-lede {
-  max-width: 52ch;
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  line-height: 1.85;
-  color: var(--text-muted);
+  max-width: 640px;
+  margin: 24px 0 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--muted-foreground);
 }
-.loom-projects .projects-list {
-  border-top: 1px solid var(--line);
+.loom-projects .projects-lede--second {
+  margin-top: 12px;
 }
-.loom-projects .project-entry {
-  padding: clamp(32px, 5vw, 56px) 0;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 96px;
-}
-.loom-projects .project-meta {
+.loom-projects .projects-hero-meta {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 32px;
+}
+.loom-projects .projects-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: color-mix(in oklch, var(--foreground) 82%, transparent);
+}
+.loom-projects .projects-pill i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 18%, transparent);
+}
+.loom-projects .projects-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.loom-projects .projects-jump svg {
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.loom-projects .projects-jump:hover svg {
+  transform: translateY(3px);
+}
+
+/* Editorial ticker ---------------------------------------------------- */
+.loom-projects .projects-ticker-band {
+  padding-bottom: clamp(32px, 5vw, 52px);
+  overflow: hidden;
+}
+.loom-projects .projects-ticker {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.loom-projects .projects-ticker-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2.5rem;
+  white-space: nowrap;
+  will-change: transform;
+}
+.loom-projects .projects-ticker-track span {
+  display: block;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: color-mix(in oklch, var(--foreground) 88%, transparent);
+}
+
+/* Work ---------------------------------------------------------------- */
+.loom-projects .projects-work {
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+.loom-projects .projects-thread-head {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.loom-projects .projects-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.loom-projects .projects-thread-head h2,
+.loom-projects .projects-next-panel h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+.loom-projects .projects-thread-head p:last-child {
+  max-width: 640px;
+  margin: 12px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.loom-projects .project-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    var(--card),
+    color-mix(in oklch, var(--primary) 8%, var(--card))
+  );
+  scroll-margin-top: 96px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.loom-projects .project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--site-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--site-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.7;
+}
+.loom-projects .project-card:hover {
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  box-shadow: 0 20px 50px -30px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+.loom-projects .project-card-media {
+  position: relative;
+  z-index: 1;
+  margin: 16px 16px 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: color-mix(in oklch, var(--background) 60%, var(--card));
+}
+.loom-projects .project-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.loom-projects .project-card:hover .project-card-media img {
+  transform: scale(1.015);
+}
+.loom-projects .project-card-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(24px, 3.5vw, 40px) clamp(22px, 3.5vw, 40px) clamp(26px, 3.5vw, 40px);
+}
+.loom-projects .project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--background) 55%, transparent);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.loom-projects .project-meta span:last-child {
-  color: var(--text-muted);
-}
-.loom-projects .project-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(24px, 6vw, 88px);
-  margin-top: clamp(24px, 4vw, 44px);
-  align-items: start;
-}
-.loom-projects .project-name {
-  font-size: clamp(3.4rem, 9.5vw, 5.75rem);
-  line-height: 0.9;
   font-weight: 500;
-  letter-spacing: -0.05em;
-  color: var(--text);
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  backdrop-filter: blur(6px);
+}
+.loom-projects .project-badge i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.loom-projects .project-card-name {
+  margin: 20px 0 0;
+  font-size: clamp(2.8rem, 5.6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  color: var(--foreground);
   overflow-wrap: anywhere;
 }
-.loom-projects .project-subtitle {
-  margin-top: 18px;
-  font-family: var(--font-display), Georgia, serif;
+.loom-projects .project-card-subtitle {
+  margin: 14px 0 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   font-style: italic;
-  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   line-height: 1.15;
-  color: var(--text);
+  color: var(--foreground);
 }
-.loom-projects .project-note {
-  margin-top: 20px;
-  max-width: 34ch;
-  font-size: 0.9rem;
-  line-height: 1.75;
-  color: var(--text-muted);
+.loom-projects .project-card-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 4px;
 }
-.loom-projects .project-info-col {
-  padding-top: 6px;
-}
-.loom-projects .project-summary {
+.loom-projects .project-card-summary {
   max-width: 46ch;
-  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
-  line-height: 1.65;
-  color: var(--text);
+  margin: 0;
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--foreground);
 }
-.loom-projects .project-description {
-  margin-top: 14px;
-  max-width: 50ch;
-  font-size: 0.98rem;
-  line-height: 1.85;
-  color: var(--text-muted);
+.loom-projects .project-card-description {
+  max-width: 54ch;
+  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
 }
-.loom-projects .project-stack {
+.loom-projects .project-card-tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 24px;
+}
+.loom-projects .project-card-label {
+  margin-right: 2px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.loom-projects .project-card-tech ul {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 28px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.loom-projects .project-stack li {
-  padding: 7px 12px;
-  border: 1px solid var(--line);
+.loom-projects .project-card-tech li {
+  padding: 6px 11px;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--bg-elevated);
+  background: color-mix(in oklch, var(--background) 55%, transparent);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  color: color-mix(in oklch, var(--foreground) 80%, transparent);
 }
-.loom-projects .project-actions {
+.loom-projects .project-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 32px;
+  margin-top: 26px;
 }
+.loom-projects .project-card-note {
+  margin: 16px 0 0;
+  max-width: 48ch;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+/* Shared buttons ------------------------------------------------------ */
+.loom-projects .projects-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.loom-projects .projects-btn:hover {
+  border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+}
+.loom-projects .projects-btn:active {
+  transform: translateY(1px);
+}
+.loom-projects .projects-btn--primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.loom-projects .projects-btn--primary:hover {
+  border-color: color-mix(in oklch, var(--primary) 88%, var(--foreground));
+  background: color-mix(in oklch, var(--primary) 88%, var(--foreground));
+  color: var(--primary-foreground);
+}
+
+/* Next up ------------------------------------------------------------- */
 .loom-projects .projects-next {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 32px;
-  margin-top: clamp(48px, 7vw, 88px);
+  padding-bottom: clamp(72px, 9vw, 120px);
 }
-.loom-projects .projects-next-title {
-  margin-top: 12px;
-  font-size: clamp(1.9rem, 3.4vw, 3rem);
+.loom-projects .projects-next-panel {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    var(--card),
+    color-mix(in oklch, var(--primary) 8%, var(--card))
+  );
+}
+.loom-projects .projects-next-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--site-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--site-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.7;
+}
+.loom-projects .projects-next-panel > * {
+  position: relative;
+  z-index: 1;
+}
+.loom-projects .projects-next-panel h2 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 1.06;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
 }
 .loom-projects .projects-next-copy {
-  margin-top: 14px;
-  max-width: 48ch;
-  font-size: 0.98rem;
-  line-height: 1.8;
-  color: var(--text-muted);
+  max-width: 52ch;
+  margin: 14px 0 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
 }
 .loom-projects .projects-next-actions {
   display: flex;
@@ -156,37 +487,90 @@
   gap: 10px;
   flex-shrink: 0;
 }
+
+/* Responsive ---------------------------------------------------------- */
 @media (max-width: 900px) {
-  .loom-projects .projects-intro,
-  .loom-projects .project-grid {
+  .loom-projects .project-card-body {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
-  .loom-projects .projects-intro {
-    align-items: start;
-    gap: 16px;
-  }
-  .loom-projects .projects-intro .kicker {
-    margin-bottom: 0;
-  }
-  .loom-projects .projects-next {
+  .loom-projects .projects-next-panel {
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
     gap: 24px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 639px) {
   .loom-projects .projects-wrap {
     width: calc(100% - 40px);
   }
-  .loom-projects .project-name {
-    font-size: clamp(3.4rem, 16vw, 4.75rem);
+  .loom-projects .projects-hero {
+    padding: 48px 0 36px;
   }
-  .loom-projects .project-subtitle {
-    margin-top: 14px;
+  .loom-projects .projects-title {
+    font-size: clamp(2.7rem, 14vw, 4rem);
   }
-  .loom-projects .project-actions a,
-  .loom-projects .projects-next-actions a {
+  .loom-projects .projects-lede {
+    font-size: 1rem;
+  }
+  .loom-projects .project-card {
+    border-radius: 22px;
+  }
+  .loom-projects .project-card-media {
+    margin: 10px 10px 0;
+    border-radius: 14px;
+  }
+  .loom-projects .project-card-body {
+    padding: 22px 20px 26px;
+  }
+  .loom-projects .project-card-name {
+    font-size: clamp(2.6rem, 15vw, 3.4rem);
+  }
+  .loom-projects .project-card-actions {
+    width: 100%;
+  }
+  .loom-projects .project-card-actions .projects-btn,
+  .loom-projects .projects-next-actions .projects-btn {
     flex: 1 1 auto;
-    justify-content: center;
+  }
+  .loom-projects .projects-ticker-band {
+    padding-inline: 20px;
+  }
+  .loom-projects .projects-ticker {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+  }
+  .loom-projects .projects-ticker-track {
+    display: block;
+    transform: none !important;
+  }
+  .loom-projects .projects-ticker-track span {
+    display: block;
+    font-size: clamp(2.3rem, 11vw, 3rem);
+    line-height: 1.02;
+    white-space: normal;
+  }
+  .loom-projects .projects-ticker-track span:nth-child(n + 2) {
+    display: none;
+  }
+  .loom-projects .projects-next-panel {
+    padding: 26px 20px 28px;
+    border-radius: 22px;
+  }
+  .loom-projects .projects-next-actions {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-projects *,
+  .loom-projects *::before,
+  .loom-projects *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .loom-projects .project-card:hover .project-card-media img {
+    transform: none;
   }
 }

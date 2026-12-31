@@ -1,18 +1,15 @@
 import { PublicLoadingSkeleton } from "@/components/landing/PublicLoadingSkeleton";
+import "./open-source.css";
 
-// No page heading: the incoming page owns the single h1.
+// No page heading: the incoming page owns the single h1. Same scoped palette
+// as the real page so the skeleton does not flash the wrong theme.
 export default function Loading() {
   return (
-    <div
-      className="min-h-screen w-full"
-      style={{ backgroundColor: "var(--bg)", color: "var(--text)" }}
-      aria-busy="true"
-      aria-live="polite"
-    >
+    <div className="loom-projects min-h-screen" aria-busy="true" aria-live="polite">
       <span className="sr-only" role="status">
         Loading projects.
       </span>
-      <PublicLoadingSkeleton cards={2} />
+      <PublicLoadingSkeleton cards={1} />
     </div>
   );
 }
