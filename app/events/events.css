@@ -104,6 +104,25 @@
 .loom-events .events-empty h3 { font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -.025em; }
 .loom-events .events-empty p { margin: 8px auto 20px; font-size: 14px; color: var(--events-muted); }
 .loom-events .events-past-note { margin-top: 24px; font-size: 12px; color: var(--events-muted); }
+/* Archive of real chapter events (from public Instagram posts). Reads as the
+   same card language as the calendar, compact enough to browse as a record. */
+.loom-events .events-archive { padding-bottom: 88px; scroll-margin-top: 80px; }
+.loom-events .events-archive-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.loom-events .events-archive-grid > li { display: flex; }
+.loom-events .events-archive-card { display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 320px; padding: 26px; border-radius: 20px; border: 1px solid var(--events-line); background: linear-gradient(135deg, color-mix(in srgb, var(--card-tone) 8%, var(--bg-elevated)), color-mix(in srgb, var(--card-tone) 16%, var(--bg))); transition: transform .3s, box-shadow .3s; }
+.loom-events .events-archive-card:hover { transform: translateY(-4px); box-shadow: 0 15px 25px color-mix(in srgb, var(--events-black) 10%, transparent); }
+.loom-events .events-archive-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+.loom-events .events-archive-top .events-type-badge { margin-bottom: 0; }
+.loom-events .events-archive-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--card-tone); }
+.loom-events .events-archive-card h3 { margin-top: 18px; font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.loom-events .events-archive-description { flex-grow: 1; margin-top: 10px; font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--events-ink) 72%, transparent); }
+.loom-events .events-archive-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 12px; margin-top: 18px; font-size: 12px; width: 100%; }
+.loom-events .events-archive-facts dt { font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--events-muted); }
+.loom-events .events-archive-facts dd { font-weight: 600; overflow-wrap: anywhere; }
+.loom-events .events-archive-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--events-accent); }
+.loom-events .events-archive-link:hover { text-decoration: underline; }
+.loom-events .events-archive-note { margin-top: 20px; font-size: 12px; color: var(--events-muted); }
+.loom-events .events-archive-note a { color: var(--events-ink); text-decoration: underline; }
 .loom-events .events-joining { padding-top: 64px; padding-bottom: 96px; border-top: 2px dashed var(--events-line); }
 .loom-events .events-section-label--lime { background: var(--events-highlight); color: var(--events-black); border: 1.5px solid var(--events-line); }
 .loom-events .events-joining h2 { font-size: 48px; }
@@ -118,7 +137,7 @@
 .loom-events .events-closing a:hover { color: var(--events-accent); background: var(--events-paper); }
 @keyframes events-float { 50% { translate: 0 -15px; } }
 @keyframes events-spin { to { transform: rotate(360deg); } }
-@media (max-width: 1023px) { .loom-events .events-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .loom-events .events-card-grid { gap: 24px; } }
+@media (max-width: 1023px) { .loom-events .events-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .loom-events .events-card-grid { gap: 24px; } .loom-events .events-archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
   .loom-events .events-wrap { width: calc(100% - 48px); }
   .loom-events .events-hero-stage { padding-top: 32px; padding-bottom: 96px; }
@@ -141,6 +160,9 @@
   .loom-events .events-section-heading p { font-size: 14px; }
   .loom-events .events-card-grid { grid-template-columns: 1fr; }
   .loom-events .events-card { padding: 28px; }
+  .loom-events .events-archive { padding-bottom: 56px; }
+  .loom-events .events-archive-grid { grid-template-columns: 1fr; gap: 20px; }
+  .loom-events .events-archive-card { min-height: 0; padding: 24px; }
   .loom-events .events-joining { padding-top: 48px; padding-bottom: 64px; }
   .loom-events .events-joining h2 { font-size: 30px; }
   .loom-events .events-steps h3 { font-size: 18px; }

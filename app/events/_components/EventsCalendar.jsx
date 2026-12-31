@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { EVENT_TYPES, TYPE_LABEL } from "@/lib/events";
 import { seatsLeft, whenLabel } from "./EventBits";
+import { EventsArchive } from "./EventsArchive";
+import { CHAPTER_EVENTS_ARCHIVE } from "@/lib/chapter-events";
 import { PublicFooter } from "@/components/landing/PublicFooter";
 import { SITE_SOCIAL } from "@/lib/site";
 
@@ -75,6 +77,9 @@ export default function EventsCalendar({ events, domains, pastCount, loadError, 
           {pastCount > 0
             ? `${pastCount} ${pastCount === 1 ? "event has" : "events have"} already brought this chapter together. `
             : ""}
+          {CHAPTER_EVENTS_ARCHIVE.length > 0
+            ? `${CHAPTER_EVENTS_ARCHIVE.length} recent chapter events are archived below. `
+            : ""}
           Photos and recaps from past gatherings live on{" "}
           <a href={SITE_SOCIAL.instagram} target="_blank" rel="noreferrer noopener" style={{ color: "inherit", textDecoration: "underline" }}>
             Instagram
@@ -82,6 +87,8 @@ export default function EventsCalendar({ events, domains, pastCount, loadError, 
           .
         </p>
       </section>
+
+      <EventsArchive />
 
       <section id="join" className="events-wrap events-joining" aria-labelledby="joining-title">
         <div className="events-section-heading"><span className="events-section-label events-section-label--lime">Joining</span><h2 id="joining-title">How to get into an event</h2><p>No invite codes, no email chains. Registration happens inside your account so attendance, certificates, and your contribution record all stay connected.</p></div>

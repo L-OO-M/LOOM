@@ -444,6 +444,21 @@ test.describe("LOOM SEO surfaces", () => {
     await expect(link).toHaveAttribute("rel", /noreferrer/);
   });
 
+  test("events page archives real chapter events with source posts", async ({ page }) => {
+    const res = await open(page, "/events");
+    expect(res?.status()).toBe(200);
+    const archive = page.locator("#archive");
+    await expect(archive).toBeVisible();
+    await expect(archive.getByRole("heading", { name: "What we've already run" })).toBeVisible();
+    await expect(archive.locator("article")).toHaveCount(7);
+    await expect(archive.getByRole("heading", { name: "LOOM Orientation" })).toBeVisible();
+    await expect(archive.getByText("Girls Common Room, MSIT").first()).toBeVisible();
+    const source = archive.getByRole("link", { name: /See the post/i }).first();
+    await expect(source).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\/lets_loom\._\/(p|reel)\//);
+    await expect(source).toHaveAttribute("rel", /noreferrer/);
+    await expect(source).toHaveAttribute("target", "_blank");
+  });
+
   test("faq ships FAQPage structured data", async ({ page }) => {
     await open(page, "/faq");
     const ld = page.locator('script[type="application/ld+json"]');
