@@ -18,6 +18,7 @@ const ALLOW = [
   "/faq",
   "/events",
   "/domains",
+  "/open-source",
   "/privacy",
   "/cookies",
   "/terms",

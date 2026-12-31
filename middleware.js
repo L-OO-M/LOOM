@@ -28,6 +28,7 @@ const publicPaths = [
   "/",
   "/about",
   "/faq",
+  "/open-source",
   "/events",
   "/privacy",
   "/cookies",

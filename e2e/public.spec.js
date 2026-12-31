@@ -103,6 +103,26 @@ test.describe("LOOM public site", () => {
     await expect(page.locator("h1")).toContainText("Choose your department.");
   });
 
+  test("projects page showcases OVERLAY with live and source links", async ({ page }) => {
+    const res = await open(page, "/open-source");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1")).toContainText("Built in the open.");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const card = page.locator("#overlay");
+    await expect(card).toBeVisible();
+    await expect(card.getByRole("heading", { name: "OVERLAY" })).toBeVisible();
+    await expect(card.getByText("Personal Web Experience Engine")).toBeVisible();
+    const live = card.getByRole("link", { name: /Live demo/i });
+    await expect(live).toHaveAttribute("href", "https://homepage-liard-xi.vercel.app/");
+    await expect(live).toHaveAttribute("rel", /noopener/);
+    const source = card.getByRole("link", { name: /GitHub repository/i });
+    await expect(source).toHaveAttribute("href", "https://github.com/L-OO-M/OVERLAY");
+    await expect(source).toHaveAttribute("rel", /noopener/);
+    const structured = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("\n");
+    expect(structured).toContain("CollectionPage");
+    expect(structured).toContain("OVERLAY");
+  });
+
   test("legal pages load with headings", async ({ page }) => {
     for (const [path, heading] of [
       ["/privacy", "Privacy policy."],
@@ -210,7 +230,7 @@ test.describe("LOOM SEO surfaces", () => {
     // The declaration is what makes the response unambiguously UTF-8 XML; a
     // reader cannot infer it from the body alone.
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
-    for (const path of ["/about", "/faq", "/events", "/domains", "/privacy", "/cookies", "/terms", "/disclaimer", "/contact"]) {
+    for (const path of ["/about", "/faq", "/events", "/domains", "/open-source", "/privacy", "/cookies", "/terms", "/disclaimer", "/contact"]) {
       expect(xml).toContain(path);
     }
     // Google ignores both tags, and a fixed priority/changefreq per route is a
@@ -233,7 +253,7 @@ test.describe("LOOM SEO surfaces", () => {
     expect(res.ok()).toBeTruthy();
     expect(res.headers()["content-type"]).toContain("text/plain");
     const txt = await res.text();
-    for (const path of ["/about", "/api/public/events", "/sitemap.xml", "/privacy", "/cookies", "/terms", "/disclaimer", "/contact"]) {
+    for (const path of ["/about", "/api/public/events", "/sitemap.xml", "/privacy", "/cookies", "/terms", "/disclaimer", "/contact", "/open-source"]) {
       expect(txt).toContain(path);
     }
   });
@@ -295,7 +315,7 @@ test.describe("LOOM SEO surfaces", () => {
   });
 
   test("public pages carry canonical + description + single h1", async ({ page }) => {
-    for (const path of ["/about", "/faq", "/events", "/domains", "/privacy", "/cookies", "/terms", "/disclaimer", "/contact"]) {
+    for (const path of ["/about", "/faq", "/events", "/domains", "/open-source", "/privacy", "/cookies", "/terms", "/disclaimer", "/contact"]) {
       await open(page, path);
       await expect(page.locator("h1")).toHaveCount(1);
       const canonical = page.locator('link[rel="canonical"]');
@@ -404,6 +424,17 @@ test.describe("LOOM SEO surfaces", () => {
       "href",
       "https://www.linkedin.com/company/lets-loom/"
     );
+  });
+
+  test("projects page is linked from the primary navigation", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 1100, "desktop primary nav only");
+    await open(page, "/about");
+    const nav = page.locator('header.site-nav nav[aria-label="Primary"]');
+    const projects = nav.getByRole("link", { name: "Projects", exact: true });
+    await expect(projects).toHaveAttribute("href", "/open-source");
+    await projects.click();
+    await expect(page).toHaveURL(/\/open-source$/, { timeout: 20000 });
+    await expect(page.locator("h1")).toContainText("Built in the open.");
   });
 
   test("the events page points at the chapter's real Instagram for past events", async ({ page }) => {

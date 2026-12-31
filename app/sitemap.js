@@ -17,6 +17,7 @@ export const revalidate = 3600;
 const STATIC_PAGES = Object.freeze([
   { path: "/", modified: "2026-10-23" },
   { path: "/about", modified: "2026-11-03" },
+  { path: "/open-source", modified: "2026-12-31" },
   { path: "/events", modified: "2026-10-26" },
   { path: "/domains", modified: "2026-11-03" },
   { path: "/faq", modified: "2026-11-03" },
